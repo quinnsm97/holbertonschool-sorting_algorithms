@@ -14,12 +14,14 @@ int lomuto_partition(int *array, int low, int high, size_t size)
 	int pivot, i, j, temp;
 
 	pivot = array[high];
-	i = low;
+	i = low - 1;
 
 	for (j = low; j < high; j++)
 	{
-		if (array[j] < pivot)
+		if (array[j] <= pivot)
 		{
+			i++;
+
 			if (i != j)
 			{
 				temp = array[i];
@@ -27,9 +29,10 @@ int lomuto_partition(int *array, int low, int high, size_t size)
 				array[j] = temp;
 				print_array(array, size);
 			}
-			i++;
 		}
 	}
+
+	i++;
 
 	if (i != high)
 	{
