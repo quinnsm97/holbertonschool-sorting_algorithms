@@ -5,10 +5,11 @@
  * @array: array of integers
  * @low: starting index
  * @high: ending index
+ * @size: size of array
  *
  * Return: index of the pivot
  */
-int lomuto_partition(int *array, int low, int high)
+int lomuto_partition(int *array, int low, int high, size_t size)
 {
 	int pivot, i, j, temp;
 
@@ -24,7 +25,7 @@ int lomuto_partition(int *array, int low, int high)
 				temp = array[i];
 				array[i] = array[j];
 				array[j] = temp;
-				print_array(array, high + 1);
+				print_array(array, size);
 			}
 			i++;
 		}
@@ -35,7 +36,7 @@ int lomuto_partition(int *array, int low, int high)
 		temp = array[i];
 		array[i] = array[high];
 		array[high] = temp;
-		print_array(array, high + 1);
+		print_array(array, size);
 	}
 
 	return (i);
@@ -46,16 +47,17 @@ int lomuto_partition(int *array, int low, int high)
  * @array: array of integers
  * @low: starting index
  * @high: ending index
+ * @size: size of array
  */
-void quick_sort_recursive(int *array, int low, int high)
+void quick_sort_recursive(int *array, int low, int high, size_t size)
 {
 	int pivot;
 
 	if (low < high)
 	{
-		pivot = lomuto_partition(array, low, high);
-		quick_sort_recursive(array, low, pivot - 1);
-		quick_sort_recursive(array, pivot + 1, high);
+		pivot = lomuto_partition(array, low, high, size);
+		quick_sort_recursive(array, low, pivot - 1, size);
+		quick_sort_recursive(array, pivot + 1, high, size);
 	}
 }
 
@@ -69,5 +71,5 @@ void quick_sort(int *array, size_t size)
 	if (array == NULL || size < 2)
 		return;
 
-	quick_sort_recursive(array, 0, (int)size - 1);
+	quick_sort_recursive(array, 0, (int)size - 1, size);
 }
